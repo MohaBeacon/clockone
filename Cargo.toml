@@ -1,0 +1,61 @@
+[package]
+edition      = "2021"
+name         = "clockone"
+rust-version = "1.86"
+version      = "0.1.0"
+
+[[bin]]
+name = "clockone"
+path = "./src/main.rs"
+
+[dependencies]
+esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32s3"] }
+esp-hal                = { version = "=1.0.0-rc.0", features = ["esp32s3", "unstable","defmt"] }
+esp-backtrace = { version = "0.17", features = ["esp32s3", "defmt"] }
+
+critical-section = "1.2.0"
+embassy-executor = { version = "0.7.0", features = ["task-arena-size-20480"] }
+embassy-time     = "0.4.0"
+esp-alloc        = "0.8.0"
+esp-hal-embassy  = { version = "0.9.0", features = ["esp32s3"] }
+static_cell      = "2.1.1"
+
+slint = { version = "1.12.1", default-features = false, features = [
+    "compat-1-2",
+    "unsafe-single-threaded",
+    "libm",
+    "renderer-software",
+] }
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+esp-println = {version="0.15.0", features=["esp32s3"]}
+# --- HAL / Drivers ---
+
+gc9a01-rs = "0.4.2"
+embedded-graphics = { version = "0.8.1", features = ["defmt"] }
+embedded-io = "0.6.1"
+embedded-hal = "1.0.0"
+embedded-hal-bus = "0.3.0"
+embedded-hal-async = "1.0.0"
+embassy-futures = { version = "0.1.1", features = ["defmt"] }
+embassy-embedded-hal = { version = "0.3.0", features = ["defmt"] }
+
+[build-dependencies]
+slint-build = { version = "1.12.1", features = ["sdf-fonts"] }
+
+
+
+
+[profile.dev]
+# Rust debug is too slow.
+# For debug builds always builds with some optimization
+opt-level = "s"
+
+[profile.release]
+codegen-units    = 1     # LLVM can perform better optimizations using a single thread
+debug            = 2
+debug-assertions = false
+incremental      = false
+lto              = 'fat'
+opt-level        = 's'
+overflow-checks  = false

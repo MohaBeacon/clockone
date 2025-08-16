@@ -1,0 +1,40 @@
+import { Button, HorizontalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    private property <int> counter: 0;
+    width: 240px;
+    height: 240px;
+    background: transparent; // Transparent to avoid square background
+
+    // Circular background
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: 240px;
+        height: 240px;
+        background: violet; // Match GC9A01 display
+        border-radius: 120px; // Half of 240px for a perfect circle
+        clip: true; // Clip content to the circular boundary
+
+        layout := HorizontalBox {
+            x: 20px; // Center within the circle
+            y: 80px; // Adjust vertically to fit within the circle
+            width: 200px; // Reduced to fit within circular bounds
+            height: 80px;
+            spacing: 10px;
+            padding: 10px;
+            Text {
+                text: "Counter: \{root.counter}";
+                color: white;
+                font-size: 20px; // Slightly smaller for better fit
+                horizontal-alignment: center;
+            }
+            button := Button {
+                text: "Count";
+                clicked => { root.counter += 1; }
+                width: 80px; // Smaller to fit circle
+                height: 40px;
+            }
+        }
+    }
+}
